@@ -77,3 +77,19 @@ ffmpeg -y -i master_audio.wav -af "loudnorm=I=-14:TP=-1.0:LRA=4" -ar 48000 -c:a 
 # Verify integrated loudness (I:)
 ffmpeg -hide_banner -i master_norm.m4a -af "ebur128=framelog=quiet" -f null -
 ```
+
+---
+
+## 5. Real SFX Frame-Accurate Spotting, Placement & Anti-Doubling (`Clipwing/skills`)
+
+Pair **Openverse** + **`opus-sound-layer`** (real recordings) with **Real SFX** spotting and **`earshot`** (custom fallback only when no recording fits) so motion graphics and UI animations sound like human-cut film audio rather than toy synth beeps:
+
+- **3-Source Cue Spotting**:
+  1. **Project Cue List / Audio Script**: Parse `docs/cues.json`, `scripts/cues.json`, or Remotion/HyperFrames cue timings directly.
+  2. **Screen Recordings**: Detect UI event regions (clicks, typing bursts, toasts, scrolls) and snap subtle CC0 UI cues (`uisfx` / mechanical clicks) to exact onset frames.
+  3. **Silent / Soft-Colored Animations**: Automated motion detectors miss subtle UI moves—extract a `0.1s`-step contact sheet around transitions and write an explicit typed cue list (`whoosh`, `hit`, `pop`, `click`, `riser`, `chime`, `foley`).
+- **Anti-Doubling Rule**: Strip or replace baked-in synthetic placeholder audio before placing real SFX—never layer real SFX underneath old toy beeps.
+- **Dual-Deliverable Export + BGM/VO Preservation**: Keep existing music/voice with voice-safe ducking and export both the final muxed `.mp4` (`-14 LUFS`, `-1.0 dBTP`) AND an isolated `*_sfx_track.wav` stem + cue report (`timestamp, frame, cue_type, source_file, gain_db`).
+- **SFX-Only Motion Polish**: For clips with no BGM or VO, add a low-level real ambient **bed** (`-32` to `-28 LUFS` room tone) plus subtle micro-texture foley in dead-air gaps. If no real sound fits a moment, leave it silent and report the gap.
+- **Frame-Accurate Placement (`adelay`)**: Convert target frame to milliseconds (`delay_ms = round(frame / fps * 1000)`), place each cue with `adelay=<ms>:all=1` + `volume=<dB>` in an FFmpeg filter script, `asplit` the SFX stem before mixing with original audio, and normalize to `-14 LUFS`.
+- **Honest "Agent Cannot Hear" Gate**: Never claim to have listened to a mix—report measured LUFS, true peak, onset frame alignment, doubling checks, and 3–5 hero cue timestamps for a fast human ear-check.

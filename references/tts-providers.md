@@ -79,7 +79,8 @@ uvx edge-tts --voice "id-ID-GadisNeural" --rate="+10%" --pitch="+1Hz" --text "..
 
 ## 4. Free-Tier Voice Clone & Browser Speech Options
 
-- **Minimax Audio (Free-Tier Voice Clone)**: Strong Indonesian fluency with free-tier voice cloning; a solid alternative before paying for ElevenLabs/Cartesia.
+- **Minimax Audio (`speech-2.8-hd` / Playground & API)**: Strong Indonesian fluency when `language_boost: "Indonesian"` is enabled, with inline parenthetical sound tags `(laughs)`, `(chuckle)`, `(sighs)`, `(gasp)`, `(hissing)` and pause tags `<#0.4#>`. Never write raw consonant onomatopoeia like `"Ssst"` (MiniMax spells it out letter-by-letter — use `(hissing)` instead), write `"loh"` rather than `"lho"`, and export lossless `.wav` when collecting synthetic training datasets.
+- **HeyGen v3 Audio TTS (`POST https://api.heygen.com/v3/models/audio/tts`, header `X-Api-Key: $HEYGEN_API_KEY`)**: Supports `model: "heygen-voice-1-turbo-free"` (free promotional tier until Nov 30, 2026; capped at **200,000 free Turbo characters/day** per workspace before returning HTTP `429 rate_limit_exceeded` `"for today"`; returns `data.audio_url` pointing to a 44.1 kHz mono WAV; use `heygen-voice-1` for paid tier). With `language: "id"`, Indonesian pronunciation is native and verified inline Audio Tags (`[happy]`, `[laughs]`, `[sighs]`, `[sad]`, `[angry]`, `[excited]`, `[whispers]`, `[slowly]`) are acted naturally without being spoken aloud. Indonesian spelling fix: avoid `"kecapekan"` (often read `"kecapek-kan"`) — normalize to `"kecapean"` (most fluid) or `"kecapek-an"`.
 - **Google AI Studio Generate Speech**: Free browser-based speech synthesis (`aistudio.google.com`) with directable speaking style via a standard Google account.
 
 ---

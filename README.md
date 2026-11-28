@@ -49,8 +49,8 @@ git clone https://github.com/triwahyu45/SONIC.git ~/.claude/skills/SONIC
 
 - `SKILL.md` — Audio routing matrix, `-14 LUFS` rules, & Self-Audit Gate
 - `references/tts-providers.md` — Gemini TTS, Fish Audio, Edge-TTS, Minimax, & Dry VO tuning
-- `references/sfx-ducking-and-mastering.md` — FFmpeg ducking, NumPy BGM, `earshot`/Openverse/`opus-sound-layer`, & `-14 LUFS` mastering
+- `references/sfx-ducking-and-mastering.md` — FFmpeg ducking, NumPy BGM, `earshot`/Openverse/`opus-sound-layer`, Real SFX frame-accurate spotting & anti-doubling, & `-14 LUFS` mastering
 
 ## When to Trigger / Search Keywords
 
-`sonic`, `audio`, `voiceover`, `tts`, `edge-tts`, `earshot`, `sfx`, `foley`, `bgm ducking`, `lufs`, `loudnorm`, `openverse`, `opus-sound-layer`
+`sonic`, `audio`, `voiceover`, `tts`, `edge-tts`, `earshot`, `sfx`, `real-sfx`, `frame-accurate sfx`, `foley`, `bgm ducking`, `lufs`, `loudnorm`, `openverse`, `opus-sound-layer`
