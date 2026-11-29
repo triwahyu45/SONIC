@@ -4,16 +4,21 @@ Professional audio engineering for code-rendered videos, reels, and explainers.
 
 ---
 
-## 1. Automatic BGM Ducking with FFmpeg
+## 1. VO-Dominant BGM Ducking & SFX Gain Staging with FFmpeg
 
-To lower background music volume cleanly underneath spoken dialogue (or use `sidechaincompress` for dynamic ducking):
+Keep the voiceover unmistakably dominant in front of BGM and SFX by pre-leveling Dry VO (`-14 LUFS`), boosting VO presence (`volume=1.25`), dropping BGM to **`volume=0.075` (~`-22.5 dB`)** with `sidechaincompress`, and keeping SFX subtle (`-17` to `-13 dB` for UI/whoosh/pop/clock, `-10 dB` for hero impacts, `-24 dB` for ambient water/room beds):
 
 ```bash
 ffmpeg -y \
-  -i dialogue.wav \
+  -i vo_dry.wav \
   -i bgm.wav \
-  -filter_complex "[1:a]volume=0.25[music]; [0:a][music]amix=inputs=2:duration=first:dropout_transition=2[out]" \
-  -map "[out]" master_audio.wav
+  -i sfx_track.wav \
+  -filter_complex \
+  "[0:a]volume=1.25,asplit=2[vo1][vo2]; \
+   [1:a]volume=0.075[bgm_v]; \
+   [bgm_v][vo1]sidechaincompress=threshold=0.02:ratio=5:attack=20:release=280[bgm_duck]; \
+   [vo2][bgm_duck][2:a]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.0:LRA=5[out]" \
+  -map "[out]" -ar 48000 -c:a aac -b:a 192k master_audio.m4a
 ```
 
 ---
@@ -55,7 +60,7 @@ wav.write("synth_bgm.wav", sr, (mix * 32767).astype(np.int16))
 Prefer real acoustic SFX and CC0/CC-licensed recordings over pure sine synthesis whenever an authentic foley, UI click, whoosh, or ambient bed is needed:
 
 1. **`earshot` MCP (`Leonxlnx/earshot`, MIT)** — Local audio design & foley studio (922 procedural sound designs, 252 film SFX bank, 20 MCP tools).
-   - Inspect/generate/layer SFX directly via the `earshot` MCP tools, or CLI: `earshot doctor`, `earshot search <query>`, `earshot render ...`.
+   - Generate a full batch of WAV SFX in one CLI call via `earshot make --spec sfx_spec.json -o ./sfx` (avoid stale `earshot search`/`render` subcommands), or single sound via `earshot make "<description>" -o out.wav`.
    - Use for UI clicks, cinematic risers/whooshes, mechanical impacts, and acoustic stingers with zero cloud API keys.
 2. **`opus-sound-layer` (`Bodila51/opus-sound-layer`, MIT)** — 1,139 CC0 public-domain field recordings & foley layers ready for commercial use without attribution.
 3. **Openverse Audio API (`api.openverse.org`)** — 5.2M+ Creative Commons audio tracks & SFX with **zero API key required**:
