@@ -99,3 +99,18 @@ Pair **Openverse** + **`opus-sound-layer`** (real recordings) with **Real SFX** 
 - **Frame-Accurate Placement (`adelay`)**: Convert target frame to milliseconds (`delay_ms = round(frame / fps * 1000)`), place each cue with `adelay=<ms>:all=1` + `volume=<dB>` in an FFmpeg filter script, `asplit` the SFX stem before mixing with original audio, and normalize to `-14 LUFS`.
 - **Phrase-Motivated Impact Spotting (Anti-Beat-Spam)**: Place hero impacts/stingers on genuine vocal peaks, snare drops, or scene transitions (~8–12 accents per 35–40s edit) instead of spamming hits on every quarter-note kick.
 - **Honest "Agent Cannot Hear" Gate**: Never claim to have listened to a mix—report measured LUFS, true peak, onset frame alignment, doubling checks, and 3–5 hero cue timestamps for a fast human ear-check.
+
+---
+
+## 6. Pro Reels/Shorts VO-to-BGM Calibration, Vocal Pocket EQ & Lossless Re-Mux
+
+- **Auto-Calibrated 10.5–11.5 dB VO-to-BGM Separation**: Never guess BGM gain blindly. Measure `VO_LUFS` and post-EQ `BGM_LUFS` with `ebur128`, then compute exact `gain_db = (vo_lufs - 10.5) - bgm_eq_lufs` so narration sits 10.5–11.5 dB above music on phone speakers.
+- **Vocal Pocket EQ on BGM (Works Even with Official Vocal Tracks)**: Apply `equalizer=f=2200:t=q:w=1.2:g=-4.0,equalizer=f=900:t=q:w=1.4:g=-2.0` to the BGM stem before mixing. Bass and beat stay full and punchy while the human vocal band stays clear.
+- **Whisper-Thin Ducking (~1 dB Breathing, Zero Pumping)**: When gentle ducking is desired on `-14 LUFS` VO, avoid low thresholds (`0.04–0.06` pumps continuously). Use `sidechaincompress=threshold=0.22:ratio=1.20:knee=6:attack=40:release=420` (or omit `sidechaincompress` for a flat mix).
+- **Lossless Audio-Only Video Re-Mux (~2s)**: When iterating BGM, ducking, or SFX on an already-rendered MP4, never re-render video frames—remux losslessly:
+  ```bash
+  ffmpeg -y -i video.mp4 -i master_audio.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -movflags +faststart -shortest out.mp4
+  ```
+- **Headless Music Taste & Viral Chorus Timestamp Discovery**:
+  - Public Spotify playlist tracklist without login: fetch `https://open.spotify.com/embed/playlist/<id>` and parse `<script id="__NEXT_DATA__">` (`props.pageProps.state.data.entity.trackList`).
+  - Exact viral chorus start timestamp on YouTube: run `yt-dlp --write-auto-sub --write-sub --sub-lang en --skip-download <url>` and grep the hook lyric in the `.vtt` file.

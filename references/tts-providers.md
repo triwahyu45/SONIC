@@ -87,6 +87,10 @@ uvx edge-tts --voice "id-ID-GadisNeural" --rate="+10%" --pitch="+1Hz" --text "..
   - Bundled binary after installing VoiceStudio desktop: `%LOCALAPPDATA%\Programs\VoiceStudio\resources\bin\omnivoice-tts-windows-x86_64.exe` (uses `ggml-vulkan.dll`, fits in ~945 MB VRAM with `Q8_0` from `Serveurperso/OmniVoice-GGUF`: `omnivoice-base-Q8_0.gguf` + `omnivoice-tokenizer-Q8_0.gguf`, CC-BY-NC weights).
   - Supports 600+ languages (`--lang id` for Indonesian) and whitelist `--instruct` tags (`male|female`, `teenager|young adult|middle-aged`, `low pitch|moderate pitch|high pitch`).
   - **Multi-Scene Voice Lock Pattern**: Synthesize Scene 1 with `--instruct "male, young adult, moderate pitch" --seed 42`, then pass `--ref-wav scene_01.wav --ref-text scene_01.txt` for Scenes 2..N so voice identity stays 100% consistent across the full video.
+- **VoxCPM2 (`openbmb/VoxCPM2`, Apache 2.0, 48 kHz Native Indonesian + Emotion-Bank Control)**:
+  - Runs 100% locally on 4 GB VRAM CUDA (`bfloat16`) via `VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False, local_files_only=True, lora_config=..., lora_weights_path=...)` + `torch.cuda.empty_cache()` between beats.
+  - Pair with per-beat emotion reference WAVs via `reference_wav_path` (e.g., `playful.wav` for hook/payoff, `warm.wav` for neutral explanation, `happy.wav` for energetic steps) for authentic emotional shifts without risking parenthetical tags being read aloud.
+  - **Phonetic `tts_text` vs Canonical `text` Split (Indonesian Tech Acronyms)**: Keep two fields per beat—synthesize from phonetic `tts_text` (e.g., `"el i di"`, `"el ka es"`, `"set el i di"`, `"dua ribu dua puluh enam"`) while generating `vo_words.json` captions from canonical `text` (`"LED"`, `"LKS"`, `"setLED"`, `"2026"`).
 
 ---
 
