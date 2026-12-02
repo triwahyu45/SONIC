@@ -1,6 +1,6 @@
 ---
 name: SONIC
-description: Unified local Audio, Voiceover, SFX, Foley & Broadcast Loudness Mastering studio combining multi-provider TTS (edge-tts-mcp, Gemini API TTS, Fish Audio, Minimax, GPT-SoVITS), free zero-key SFX/Foley (earshot MCP, opus-sound-layer CC0, Openverse API, Real SFX frame-accurate spotting & placement, NumPy procedural BGM), FFmpeg sidechain/amix ducking, Dry VO tuning, canonical-script alignment, and -14 LUFS loudness mastering.
+description: Local Audio, TTS, SFX/Foley & Loudness studio — Edge/Gemini/Fish/GPT-SoVITS TTS, earshot/Openverse SFX, Real SFX spotting, FFmpeg ducking, and -14 LUFS mastering.
 ---
 
 # Sonic — Local Audio, Voiceover, SFX & Mastering Studio
