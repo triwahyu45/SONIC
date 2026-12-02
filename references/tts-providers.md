@@ -91,6 +91,7 @@ uvx edge-tts --voice "id-ID-GadisNeural" --rate="+10%" --pitch="+1Hz" --text "..
   - Runs 100% locally on 4 GB VRAM CUDA (`bfloat16`) via `VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False, local_files_only=True, lora_config=..., lora_weights_path=...)` + `torch.cuda.empty_cache()` between beats.
   - Pair with per-beat emotion reference WAVs via `reference_wav_path` (e.g., `playful.wav` for hook/payoff, `warm.wav` for neutral explanation, `happy.wav` for energetic steps) for authentic emotional shifts without risking parenthetical tags being read aloud.
   - **Phonetic `tts_text` vs Canonical `text` Split (Indonesian Tech Acronyms)**: Keep two fields per beat—synthesize from phonetic `tts_text` (e.g., `"el i di"`, `"el ka es"`, `"set el i di"`, `"dua ribu dua puluh enam"`) while generating `vo_words.json` captions from canonical `text` (`"LED"`, `"LKS"`, `"setLED"`, `"2026"`).
+  - **1-Take Seamless Loop Bridge & 4 GB VRAM Cap**: To eliminate pitch jumps at IG/TikTok loop boundaries, generate the closing Payoff + opening Hook in ONE continuous take (using a curious emotion ref like `surprised.wav`), split at the lowest 25ms RMS valley near the expected word boundary with `8ms` micro-fades, and keep every VoxCPM2 prompt **`<= 24 words`** (`inference_timesteps=8`, `optimize=False`) so KV cache stays inside 4 GB VRAM without PCIe swap slowdown.
 
 ---
 

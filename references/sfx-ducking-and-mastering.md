@@ -114,3 +114,4 @@ Pair **Openverse** + **`opus-sound-layer`** (real recordings) with **Real SFX** 
 - **Headless Music Taste & Viral Chorus Timestamp Discovery**:
   - Public Spotify playlist tracklist without login: fetch `https://open.spotify.com/embed/playlist/<id>` and parse `<script id="__NEXT_DATA__">` (`props.pageProps.state.data.entity.trackList`).
   - Exact viral chorus start timestamp on YouTube: run `yt-dlp --write-auto-sub --write-sub --sub-lang en --skip-download <url>` and grep the hook lyric in the `.vtt` file.
+- **FFmpeg `-ss` Before `-i` + `volumedetect` Gate (Zero Silent-Fade Bug)**: Never place `-ss` after `-i` when using `afade=t=out:st=...` — output seeking retains source PTS (`54s > 11.5s`) and mutes the entire clip to `-91 dB` silence. Always put `-ss` BEFORE `-i` (or prepend `asetpts=PTS-STARTPTS`) and verify `mean_volume > -25 dB` via `volumedetect`.
