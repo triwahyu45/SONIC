@@ -1,6 +1,8 @@
 ---
-name: SONIC
-description: Local Audio, TTS, SFX/Foley & Loudness studio — Edge/Gemini/Fish/GPT-SoVITS TTS, earshot/Openverse SFX, Real SFX spotting, FFmpeg ducking, and -14 LUFS mastering.
+name: sonic
+description: Local Audio, TTS, SFX/Foley & Loudness studio covering Edge/Gemini/Fish/GPT-SoVITS TTS, earshot/Openverse SFX spotting, FFmpeg sidechain ducking, and -14 LUFS mastering. Use when generating voiceovers, spotting SFX, mixing audio, or normalizing loudness. Do NOT use when searching royalty-free background music libraries (use echo).
+license: MIT
+compatibility: Python 3.10+, FFmpeg 6.1+ (optional edge-tts, faster-whisper)
 ---
 
 # Sonic — Local Audio, Voiceover, SFX & Mastering Studio
@@ -13,8 +15,8 @@ Complete local-first audio production hub for videos, reels, shorts, and podcast
 
 | Audio Need | Reference | Key Outputs & Tools |
 | :--- | :--- | :--- |
-| **Voiceover & TTS Synthesis** | [`references/tts-providers.md`](references/tts-providers.md) | `edge-tts-mcp` (zero-key), Gemini API TTS, Fish Audio, Minimax, Dry VO (`> 0.3s` silence trim), & canonical-script alignment |
-| **SFX, Foley, Real SFX Spotting, BGM Ducking & Mastering** | [`references/sfx-ducking-and-mastering.md`](references/sfx-ducking-and-mastering.md) | `earshot` MCP (922 designs + 252 film SFX), `opus-sound-layer` (1,139 CC0), Openverse Audio API, Real SFX frame-accurate spotting/placement (`Clipwing/skills`, anti-doubling, ambient bed, dual MP4 + SFX WAV stem), NumPy procedural BGM, FFmpeg ducking, & `-14 LUFS` verification |
+| **Voiceover & TTS Synthesis** | [`references/tts-providers.md`](references/tts-providers.md) + [`scripts/tts_bench.py`](scripts/tts_bench.py) | `edge-tts-mcp` (zero-key), Gemini API TTS, Kokoro-82M (Apache-2.0 CPU), Qwen3-TTS (Apache-2.0, 10 langs — no ID), WER/CER benchmark before switching defaults |
+| **SFX, Foley, Real SFX Spotting, BGM Ducking & Mastering** | [`references/sfx-ducking-and-mastering.md`](references/sfx-ducking-and-mastering.md) + [`scripts/loudness.py`](scripts/loudness.py) | Single-source `scripts/loudness.py` (`measure` / `normalize` two-pass `-14 LUFS`), `earshot` MCP, `opus-sound-layer` (1,139 CC0), Openverse API, Real SFX spotting, & FFmpeg ducking |
 
 ---
 
