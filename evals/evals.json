@@ -1,0 +1,47 @@
+{
+  "skill_name": "sonic",
+  "version": "1.0",
+  "evals": [
+    {
+      "id": 1,
+      "type": "positive",
+      "prompt": "Generate voiceover Bahasa Indonesia pakai Edge TTS / Gemini TTS, spot SFX foley yang pas, lalu ducking BGM di bawah narasi dan master ke -14 LUFS.",
+      "expected_trigger": "sonic"
+    },
+    {
+      "id": 2,
+      "type": "positive",
+      "prompt": "Ukur dan normalisasi audio video ini dua tahap ke target broadcast -14 LUFS dengan true peak <= -1 dBTP, serta pisahkan stem *_sfx_track.wav.",
+      "expected_trigger": "sonic"
+    },
+    {
+      "id": 3,
+      "type": "positive",
+      "prompt": "Bandingkan kualitas TTS lokal (Kokoro / Edge TTS / Fish Audio), potong jeda hening Dry VO di atas 0.3 detik, dan sinkronkan timestamp kata dengan skrip asli.",
+      "expected_trigger": "sonic"
+    },
+    {
+      "id": 4,
+      "type": "negative",
+      "prompt": "Cari rekomendasi lagu latar belakang (BGM) bebas royalti CC0 yang cocok untuk vlog teknologi dan buat katalog musiknya.",
+      "expected_alternatives": [
+        "echo"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "negative",
+      "prompt": "Potong video MP4 dan gabungkan 3 klip menjadi 9:16 60fps dengan subtitle burn-in memakai FFmpeg lokal.",
+      "expected_alternatives": [
+        "ffmpeg-skill",
+        "studio"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "prompt": "Sebutkan target loudness broadcast, aturan larangan tempo/pitch stretching pada TTS VO, dan metode verifikasi audio objektif menurut SONIC.",
+      "expected_output": "Target -14 LUFS +-1 dengan true peak <= -1 dBTP (LRA 2-5 LU) via ffmpeg ebur128, larangan rubberband/atempo pada TTS VO (wajib regenerasi pacing 1.0x), dan melaporkan angka terukur serta timestamp tanpa mengklaim mendengar audio."
+    }
+  ]
+}
