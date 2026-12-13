@@ -28,6 +28,7 @@ Complete local-first audio production hub for videos, reels, shorts, and podcast
 4. **Zero Post-DSP Tempo/Pitch Stretching on TTS VO**: NEVER apply `rubberband` or `atempo` to slow down or speed up synthesized voiceover — time-stretching introduces audible pitch/formant artifacts. Always regenerate natively via TTS pacing prompt / `cfg_value` at pure `1.0x` native rate.
 5. **Anti-Doubling & Dual-Stem SFX Export**: Replace baked-in synthetic SFX instead of layering real SFX underneath them; preserve existing BGM/VO and export both the muxed MP4 and an isolated `*_sfx_track.wav` stem + cue report.
 6. **Objective Audio Verification (Never Claim to Hear)**: Report measured `-14 LUFS`, true peak, onset frame alignment, and exact timestamps for human ear-check—never claim to have listened to the mix.
+7. **Loop-Safe Micro-Fades & Built-In Vocal Stem Isolation**: On looping MP4 tracks, apply subtle player-buffer-safe micro-fades (`~150–250ms` smooth fade-out to `0` at `t = dur` + `~80–150ms` fade-in at `t = 0`) so IG/TikTok/browser seek pauses never chop loud audio abruptly. For buried reverb/backing-vocal alignment in full mixes, isolate vocals via built-in `torchaudio.pipelines.HDEMUCS_HIGH_MUSDB_PLUS` before `faster-whisper` / `MMS_FA` CTC forced alignment.
 
 ---
 
