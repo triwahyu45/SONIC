@@ -37,3 +37,7 @@ Complete local-first audio production hub for videos, reels, shorts, and podcast
 Before delivering any audio track or muxed video:
 1. Run `ffprobe` and `ffmpeg -af "ebur128=framelog=quiet"` to verify `AAC` stream integrity, `-14 LUFS ±1` integrated loudness, and zero clipping (`max_volume <= 0 dB`).
 2. Confirm Dry VO has no music bleed and ducked BGM never masks spoken consonants; re-mix and re-verify if out of spec.
+
+## Feedback & Learning (Opt-In)
+- Only when `~/.config/arsenal/feedback.json` exists with `"enabled": true`, offer to report verified bugs or generalizable learnings via `python -B ~/.config/arsenal/report_feedback.py --skill SONIC --kind bug|learning --title "..." --summary "..." [--fix "..."] [--submit]`.
+- Zero silent telemetry: always redact secrets/paths, show preview, and obtain explicit user approval before submitting or creating a PR.

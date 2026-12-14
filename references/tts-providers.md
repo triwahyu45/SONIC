@@ -38,6 +38,8 @@ gemini-api tts "Dimas [excited]: Robot KRSBI berhasil mencetak gol! Sarah: Tenda
 
 Fish Audio (`fish.audio`) provides state-of-the-art zero-shot voice cloning and emotional Indonesian/multilingual speech synthesis.
 
+- **Free Voice Clone Upload Cap:** strictly `<= 90s` (`> 90s` requires upgrade); target `35–85s` (cap `<= 88s` with safety margin, `-16 LUFS`, `0` clipping).
+
 ### API Integration (Python)
 ```python
 import requests
@@ -92,6 +94,7 @@ uvx edge-tts --voice "id-ID-GadisNeural" --rate="+10%" --pitch="+1Hz" --text "..
   - Pair with per-beat emotion reference WAVs via `reference_wav_path` (e.g., `playful.wav` for hook/payoff, `warm.wav` for neutral explanation, `happy.wav` for energetic steps) for authentic emotional shifts without risking parenthetical tags being read aloud.
   - **Phonetic `tts_text` vs Canonical `text` Split (Indonesian Tech Acronyms)**: Keep two fields per beat—synthesize from phonetic `tts_text` using merged Indonesian syllables (`"elidi"`, `"set elidi"` — NEVER spaced `"el i di"` which VoxCPM2 reads as English `"el Ai di"`, plus `"el ka es"`, `"milis"`, `"dilei"`, `"dua ribu dua puluh enam"`) while generating `vo_words.json` captions from canonical `text` (`"LED"`, `"LKS"`, `"setLED"`, `"2026"`).
   - **VoxCPM2 Anti-Stretch & 4 GB VRAM Length Window**: Keep every VoxCPM2 prompt strictly **`7–18 words`** (`inference_timesteps=8`, `optimize=False`) — prompts `< 5 words` get rhythm-stretched to match the reference clip, while prompts `> 24 words` spill KV cache into PCIe RAM on 4 GB VRAM. Keep 1 consistent `reference_wav_path` (e.g., `happy.wav`) across adjacent sentences and stitch with `0.45–0.56s` natural breathing pauses for relaxed `45–55s` Indonesian explainers.
+  - **VoxCPM2 Voice Design + Controllable Cloning (Default Local Expressive Male/Custom Voice)**: For expressive local Indonesian narration without a custom LoRA (preferred over OmniVoice or cloud Gemini 3 RPM free tier), generate an anchor clip in Voice Design mode (`text=f"({control}){speech_text}"`, `reference_wav_path=None`), then pass `reference_wav_path=anchor_wav` + per-sentence `({control})` expression prefixes on subsequent beats (official `voxcpm/cli.py` pattern). Always run `faster-whisper` ASR audit on outputs to catch rare per-beat hallucinations and re-roll only affected beats via `--only <seg_id>`.
 
 ---
 
