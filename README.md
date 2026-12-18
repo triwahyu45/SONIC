@@ -1,6 +1,6 @@
 # SONIC — Local Audio, Voiceover, SFX & Mastering Studio
 
-![SONIC Showcase](https://raw.githubusercontent.com/triwahyu45/ARSENAL/main/assets/showcase/showcase_sonic.jpg)
+![SONIC preview](social-preview.jpg)
 
 AI Agent Skill for **Antigravity**, **Claude Code**, and **OpenAI Codex**. End-to-end local audio engineering: multi-provider TTS (`edge-tts`, Gemini TTS, Fish Audio, Minimax), local `earshot` MCP foley/SFX, `opus-sound-layer` CC0 & Openverse zero-key audio, NumPy procedural BGM, FFmpeg ducking, and `-14 LUFS` mastering.
 
