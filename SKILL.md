@@ -17,6 +17,7 @@ Complete local-first audio production hub for videos, reels, shorts, and podcast
 | :--- | :--- | :--- |
 | **Voiceover & TTS Synthesis** | [`references/tts-providers.md`](references/tts-providers.md) + [`scripts/tts_bench.py`](scripts/tts_bench.py) | `edge-tts-mcp` (zero-key), Gemini API TTS, Kokoro-82M (Apache-2.0 CPU), Qwen3-TTS (Apache-2.0, 10 langs — no ID), WER/CER benchmark before switching defaults |
 | **SFX, Foley, Real SFX Spotting, BGM Ducking & Mastering** | [`references/sfx-ducking-and-mastering.md`](references/sfx-ducking-and-mastering.md) + [`scripts/loudness.py`](scripts/loudness.py) | Single-source `scripts/loudness.py` (`measure` / `normalize` two-pass `-14 LUFS`), `earshot` MCP, `opus-sound-layer` (1,139 CC0), Openverse API, Real SFX spotting, & FFmpeg ducking |
+| **Code-Based Music, Realistic Instruments & Clean SFX** | [`references/code-music-and-instruments.md`](references/code-music-and-instruments.md) | FluidSynth + GM SF2 multi-stem guitar/bass/piano/drums (`mido` -> 48 kHz WAV), Tone.js/SpessaSynth/Strudel matrix, amp/cab FX, kick-to-bass sidechain, low-bass hiss-free sci-fi SFX |
 
 ---
 
