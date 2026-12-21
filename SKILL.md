@@ -44,6 +44,8 @@ Before delivering any audio track or muxed video:
 1. Run `ffprobe` and `ffmpeg -af "ebur128=framelog=quiet"` to verify `AAC` stream integrity, `-14 LUFS ±1` integrated loudness, and zero clipping (`max_volume <= 0 dB`).
 2. Confirm Dry VO has no music bleed and ducked BGM never masks spoken consonants; re-mix and re-verify if out of spec.
 
+Optional support: [Trakteer](https://trakteer.id/triwahyu45) or [Saweria](https://saweria.co/triwahyu45).
+
 ## Updates & Feedback (Optional)
 
 - **Weekly update check (read-only):** At most every 7 days, if `~/.config/arsenal/check_updates.py` exists, run `python -B ~/.config/arsenal/check_updates.py --quiet` (zero telemetry, never auto-overwrites; disable with `--disable`).

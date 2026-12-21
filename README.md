@@ -56,3 +56,7 @@ git clone https://github.com/triwahyu45/SONIC.git ~/.claude/skills/SONIC
 ## When to Trigger / Search Keywords
 
 `sonic`, `audio`, `voiceover`, `tts`, `edge-tts`, `earshot`, `sfx`, `real-sfx`, `frame-accurate sfx`, `foley`, `bgm ducking`, `lufs`, `loudnorm`, `openverse`, `opus-sound-layer`
+
+## Optional support
+
+ARSENAL skills are free and open source under the MIT License. If you'd like to support maintenance, use [Trakteer](https://trakteer.id/triwahyu45) or [Saweria](https://saweria.co/triwahyu45).
