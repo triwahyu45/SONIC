@@ -62,3 +62,19 @@ When an exact world instrument isn't available as one single SFZ bank — or whe
 ## 5. `music-production` Integration Notes
 - Keep `~/.music-skill` runtime/soundbanks **outside git** (optional download sizes: `~1 GB` core / `~3 GB` lite all 31 banks / `~12 GB` full built banks — always inform the user before downloading).
 - Never claim to have heard rendered audio; report LUFS, true peak, frequency/tuning checks, and exact file paths for human ear-check.
+
+---
+
+## World Mode Reference & "Same Motif, N Scales" Technique
+
+Distilled from musical analysis of `@bev_violin` (*"5 Scales Around the World"*, IG `DhNQ_ijxA1d`):
+
+| Mode / Origin | Chromatic Pitch Classes (`Do = 0`) | Authentic Solfège / Clock Labels | Musical Color |
+| :--- | :--- | :--- | :--- |
+| **Maqam Hijaz** (Arabic/Egypt) | `0, 1, 4, 5, 7, 8, 10` | `Do, Re♭, Mi, Fa, Sol, La♭, Si♭` | Signature augmented-2nd leap (`Re♭ → Mi`, `La♭ → Si♭`) |
+| **Celtic Dorian** (Ireland/Celtic) | `0, 2, 3, 5, 7, 9, 10` | `Do, Re, Mi♭, Fa, Sol, La, Si♭` | Minor 3rd brightened by natural 6th (`La`) |
+| **Gōng Diào (宫调)** (China) | `0, 2, 4, 7, 9` | `Gōng(宫), Shāng(商), Jué(角), Zhǐ(徵), Yǔ(羽)` | Open major pentatonic (`1–2–3–5–6`) |
+| **Miyako-bushi** (Japan) | `0, 1, 5, 7, 8` | `Do, Re♭, Fa, Sol, La♭` | Asymmetric `1–♭2–4–5–♭6` tension + open 4th/5th |
+| **Sundanese Degung** (Indonesia) | Observed clock hours `12, 5, 6, 7, 11` (`0, 5, 6, 7, 11`) | Descending pelog `Da(1)–Mi(2)–Na(3)–Ti(4)–La(5)` | Pelog tension cluster + wide interval contrast |
+
+- **Pedagogical A/B Hook:** Play a 1-bar bare ascent/descent of the mode first, then immediately replay one recognizable melody re-mapped into those exact scale degrees so listeners hear harmonic transformation instantly without rhythmic clutter.
