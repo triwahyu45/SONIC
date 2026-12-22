@@ -93,3 +93,13 @@ Strict mix hierarchy for narrated vertical reels: **`VO > BGM > SFX`** (target S
 - **Vocal Pocket Carving:** Cut BGM around **`2.0–3.2 kHz` by `-3` to `-4 dB`** and apply gentle sidechain ducking against Dry VO (`ratio 1.8–2.4`, slow release `180–240 ms`) so spoken consonants stay crisp.
 - **Speech-Safe Loop Fades:** Apply full **`110 ms` fade-in / `250–260 ms` fade-out** on the **BGM and SFX beds** first; fade the summed master only inside the measured silent speech handles before the first syllable and after the last syllable (forcing exact `0.0` samples on the outer `>= 10 ms` edges without chopping speech onset or tail).
 - **Final Spec Gate:** Two-pass `loudnorm` to **`-14.0 LUFS ±1`**, **`TP <= -1.0 dBTP`**, `0` clipped samples, exact sample count matching `frames * (sr / fps)`.
+
+---
+
+## 6. Verified Anti-Hiss CC0 Band Remix & Story-Breath Rules
+
+- **CC0 Distorted Electric Guitar (`fsbs_dist1`/`fsbs_dist2`) Anti-Hiss Cab:** Raw samples can sound fizzy in earbuds. Shape every distorted guitar stem with `highpass=f=95`, warm body boost (`+4 dB @ 175 Hz`), presence cut (`-4 dB @ 2.75 kHz`), and **dual low-pass cab filtering** (`lowpass=f=2950:p=2,lowpass=f=3350:p=2`).
+- **CC0 Rock Drums (`rusty`) Kick Punch & Cymbal Tame:** Boost kick body (`+5 dB @ 68 Hz`, `+2 dB @ 118 Hz`) for warm *dum-dum* weight, tame harsh cymbal fizz with a treble shelf (`-6.5 dB @ 4.2 kHz`) + `lowpass=f=7600:p=2`.
+- **Picked Bass (`bass_pick`) Warmth:** Boost `+4 dB @ 85 Hz` (`+2.5 dB @ 155 Hz`), `lowpass=f=1350:p=2`, and sum **mono below `120 Hz`**.
+- **Gentle Story-Breath (No Abrupt Mid-Speech Mute):** During dramatic narration transitions, prefer a soft **`-3.5` to `-6 dB` cosine dip** bridged by a warm ringing chord/pad instead of hard `-30` to `-50 dB` dead drops that sound like an accidental mute. Keep `sfx` strictly below `bgm` (`~5 dB` quieter RMS) and low-pass brown/pink whooshes (`<= 700–1,200 Hz`, never raw white noise).
+- **`music-production` Config & Style Tip:** Pass `--config <local-config.studio.json>` (or set `$MUSIC_SKILL_CONFIG`) and use only valid style-map IDs (e.g., `rock/classic-hard`, not `rock/hard_rock`). Keep `clock.tail_seconds` generous when rendering standalone tracks, or trim/fade strictly inside silent speech handles when locking to video.
