@@ -8,6 +8,8 @@ This guide details how to configure and call the three supported TTS engines.
 
 Gemini 3.8 Flash TTS provides expressive speech synthesis with zero subscription cost via Google AI Studio API key (`GEMINI_API_KEY`).
 
+**Choose TTS for fixed narration; Gemini Live is a separate real-time conversation API.** For a scripted VO, send the verbatim transcript to Gemini TTS through the `v1beta` Interactions API (or a Google GenAI client pinned to `v1beta`), pass `GEMINI_API_KEY` in the API-key header, and request audio output. Put delivery, pacing, and emotion in `speech_metadata.style`, not in the spoken transcript. When the script fits one request, synthesize it as one turn to avoid cadence changes and splice artifacts from separately generated sentence files. Confirm the returned transcript with local ASR and inspect waveform, duration, loudness, and peaks; do not post-stretch the voice.
+
 ### Supported Pre-set Voices
 - `Puck`: Energetic, vibrant, youthful male voice (ideal for sports/tech host).
 - `Kore`: Clear, professional, warm female voice (ideal for analyst/explainer).
@@ -15,6 +17,8 @@ Gemini 3.8 Flash TTS provides expressive speech synthesis with zero subscription
 - `Aoede`: Expressive, storytelling female voice.
 - `Charon`: Serious, calm male voice.
 - `Zephyr`: Bright, modern voice.
+
+When the production locks a Gemini Live voice, quote the spoken text separately from acting direction. In the session instruction, ask Live to read the quoted text verbatim and stop after the final word. Check each take against the exact dialogue with local ASR. Regenerate turns that introduce extra words before assembling the mix.
 
 ### Shell Execution via `gemini-api` CLI
 ```bash
@@ -84,7 +88,7 @@ uvx edge-tts --voice "id-ID-GadisNeural" --rate="+10%" --pitch="+1Hz" --text "..
 - **Minimax Audio (`speech-2.8-hd` / Playground & API)**: Strong Indonesian fluency when `language_boost: "Indonesian"` is enabled, with inline parenthetical sound tags `(laughs)`, `(chuckle)`, `(sighs)`, `(gasp)`, `(hissing)` and pause tags `<#0.4#>`. Never write raw consonant onomatopoeia like `"Ssst"` (MiniMax spells it out letter-by-letter — use `(hissing)` instead), write `"loh"` rather than `"lho"`, and export lossless `.wav` when collecting synthetic training datasets.
 - **HeyGen v3 Audio TTS (`POST https://api.heygen.com/v3/models/audio/tts`, header `X-Api-Key: $HEYGEN_API_KEY`)**: Supports `model: "heygen-voice-1-turbo-free"` (free promotional tier until Nov 30, 2026; capped at **200,000 free Turbo characters/day** per workspace before returning HTTP `429 rate_limit_exceeded` `"for today"`; returns `data.audio_url` pointing to a 44.1 kHz mono WAV; use `heygen-voice-1` for paid tier). With `language: "id"` (e.g., Indonesian female voice `Aina Venara`), Indonesian pronunciation is native and verified inline Audio Tags (`[happy]`, `[laughs]`, `[sighs]`, `[sad]`, `[angry]`, `[excited]`, `[whispers]`, `[slowly]`) are acted naturally without being spoken aloud. Indonesian spelling fix: avoid `"kecapekan"` (often read `"kecapek-kan"`) — normalize to `"kecapean"` (most fluid) or `"kecapek-an"`.
 - **Windows Credential Discovery & ElevenLabs Free-Tier Pitfall**: On Windows, check `HKCU:\Environment` variable names (never print secret values) for pre-configured `$HEYGEN_API_KEY`, `$ELEVENLABS_API_KEY`, `$MINIMAX_API_KEY`, or `$FISH_AUDIO_API_KEY` before asking the user to configure a new key. On ElevenLabs free tier, `category: "professional"` library voices return `HTTP 402 Payment Required` over the API — use `premade` voices or switch to HeyGen v3 (`language: "id"`) for natural Indonesian narration.
-- **Google AI Studio Generate Speech**: Free browser-based speech synthesis (`aistudio.google.com`) with directable speaking style via a standard Google account.
+- **Google AI Studio Generate Speech**: Free browser-based speech synthesis (`aistudio.google.com/generate-speech`, `Gemini 3.8 Flash TTS`) with directable speaking style via a standard Google account. Useful Indonesian defaults: `Charon` (informative male) and `Sulafat` (warm female). Place literal `<short pause>` markers between scenes when you want clean pause gaps for scene cuts, and **download directly as `.wav` (never re-encode to MP3)** before alignment/muxing.
 - **VoiceStudio (`debpalash/VoiceStudio`) Native OmniVoice GGUF CLI (100% Local, Vulkan 4 GB VRAM-Safe)**:
   - Bundled binary after installing VoiceStudio desktop: `%LOCALAPPDATA%\Programs\VoiceStudio\resources\bin\omnivoice-tts-windows-x86_64.exe` (uses `ggml-vulkan.dll`, fits in ~945 MB VRAM with `Q8_0` from `Serveurperso/OmniVoice-GGUF`: `omnivoice-base-Q8_0.gguf` + `omnivoice-tokenizer-Q8_0.gguf`, CC-BY-NC weights).
   - Supports 600+ languages (`--lang id` for Indonesian) and whitelist `--instruct` tags (`male|female`, `teenager|young adult|middle-aged`, `low pitch|moderate pitch|high pitch`).

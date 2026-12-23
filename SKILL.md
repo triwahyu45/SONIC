@@ -15,10 +15,11 @@ Complete local-first audio production hub for videos, reels, shorts, and podcast
 
 | Audio Need | Reference | Key Outputs & Tools |
 | :--- | :--- | :--- |
-| **Voiceover & TTS Synthesis** | [`references/tts-providers.md`](references/tts-providers.md) + [`scripts/tts_bench.py`](scripts/tts_bench.py) | `edge-tts-mcp` (zero-key), Gemini API TTS, Kokoro-82M (Apache-2.0 CPU), Qwen3-TTS (Apache-2.0, 10 langs — no ID), WER/CER benchmark before switching defaults |
+| **Voiceover & TTS Synthesis** | [`references/tts-providers.md`](references/tts-providers.md) + [`scripts/tts_bench.py`](scripts/tts_bench.py) + [`scripts/prepare_voice_timing.py`](scripts/prepare_voice_timing.py) | `edge-tts-mcp` (zero-key), Gemini API TTS, Kokoro-82M (Apache-2.0 CPU), Qwen3-TTS (Apache-2.0, 10 langs — no ID), WER/CER benchmark, & pause-tightened `timing.json` (1.0× native rate, zero `atempo`) |
 | **SFX, Foley, Real SFX Spotting, BGM Ducking & Mastering** | [`references/sfx-ducking-and-mastering.md`](references/sfx-ducking-and-mastering.md) + [`scripts/loudness.py`](scripts/loudness.py) | Single-source `scripts/loudness.py` (`measure` / `normalize` two-pass `-14 LUFS`), `earshot` MCP, `opus-sound-layer` (1,139 CC0), Openverse API, Real SFX spotting, & FFmpeg ducking |
 | **Code-Based Music, Realistic Instruments & Clean SFX** | [`references/code-music-and-instruments.md`](references/code-music-and-instruments.md) | Local `music-production` (`owoevan-dev/music-skill`, CC0 banks + Surge XT + per-stem cache), FluidSynth + SF2 fallback, Tone.js/SpessaSynth/Strudel, amp/cab FX, & low-bass hiss-free sci-fi SFX |
 | **World Instruments, Orchestra & Authentic Hybrids** | [`references/world-instruments-and-orchestra.md`](references/world-instruments-and-orchestra.md) + [`scripts/world_score_helper.py`](scripts/world_score_helper.py) | 40+ orchestral & regional instruments (incl. Nusantara Gamelan/Angklung/Suling, Erhu, Sitar, Oud, Steel Drum), Slendro/Pelog/Maqam/Raga tuning math, 3-layer hybrid recipes, & seated orchestral blueprints (`list`/`scale`/`blend`/`orchestrate`) |
+| **Paradox Live Beat, Sync & Audio DNA** | [`references/paradox-beat-audio.md`](references/paradox-beat-audio.md) | Measured 4-unit BPM/key/sub-bass/H-P presets, anticipation cut rule (`-21.6ms` median), SFX layer guide, & VO ducking pacing |
 
 ---
 
@@ -34,7 +35,7 @@ Complete local-first audio production hub for videos, reels, shorts, and podcast
 8. **Natural VO Direction (Anti-Robot, ID/EN) & Pause-Tightened `timing.json`**:
    - **Direct like an actor, not an adjective:** Replace vague tags (`"santai"`) with concrete delivery: who speaks to whom, tempo & pause length, quoted lines with emotion cues (surprise, soft laugh, whisper, firm), and phonetic pronunciation for foreign terms (e.g., `"AI"` → `"ei-ai"`). If a read feels stiff, **change the style prompt first — leave the script intact**.
    - **Provider formatting:** Keep **Google AI Studio** split cleanly into `STYLE` (1 director paragraph) + `NASKAH` (spoken language, 1 short sentence `<=14` words/line, zero emojis/parens). For **ElevenLabs v3/v4**, put inline English tags `[excited]`, `[curious]`, `[surprised]`, `[calm]`, `[laughs]`, `[sighs]`, `[whispers]`, `[softly]` right before the line (1 tag per 1–3 sentences; `...` for pauses; nudge Stability toward *Creative* if tags are ignored).
-   - **Sample-before-bulk & pause sync:** Offer 3 short hook voice samples when choosing a new voice, then generate the full script in **one take** for voice consistency. Use `silencedetect` DP alignment between punctuation and pauses to tighten inter-shot gaps (`~0.42s`) / intra-shot gaps (`~0.20s`) and emit `timing.json` **without** `atempo` stretching (respect Rule #4).
+   - **Sample-before-bulk & pause sync:** Offer 3 short hook voice samples when choosing a new voice, then generate the full script in **one take** for voice consistency. Run `python -B scripts/prepare_voice_timing.py <raw.wav> <SHOTS.txt> --out-wav voiceover.wav --out-json timing.json` to tighten inter-shot gaps (`~0.42s`) / intra-shot gaps (`~0.20s`) via `silencedetect` DP alignment and emit `timing.json` at native `1.0x` rate **without** `atempo` stretching (respect Rule #4).
 
 ---
 
