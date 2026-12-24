@@ -1,0 +1,243 @@
+{
+  "schema": "vlog-sfx-trigger-matrix/v2",
+  "sample_rate": 48000,
+  "channels": 2,
+  "loudness_targets": {
+    "vo_nominal_lufs_range": [-16.0, -14.0],
+    "bgm_under_speech_db_below_vo": [18.0, 22.0],
+    "bgm_in_pauses_db_below_vo": [10.0, 12.0],
+    "sfx_mode": "rms_over_active_region_db_below_vo_rms",
+    "sfx_rel_db_to_vo_by_category": {
+      "whoosh": [-16.0, -12.0],
+      "pop": [-13.0, -9.0],
+      "ui": [-16.0, -12.0],
+      "comedy": [-12.0, -8.0],
+      "paper": [-15.0, -11.0],
+      "riser": [-15.0, -10.0],
+      "impact": [-10.0, -6.0],
+      "foley": [-13.0, -9.0]
+    },
+    "master_integrated_lufs": -14.0,
+    "master_integrated_tolerance_lufs": [-14.5, -13.5],
+    "master_true_peak_dbtp_max": -1.5,
+    "clipping_allowed": false,
+    "sidechain_defaults": {
+      "threshold": 0.015,
+      "ratio": 8,
+      "attack_ms": 25,
+      "release_ms": 320,
+      "makeup": 1
+    },
+    "master_filter_chain": "loudnorm=I=-14.0:TP=-2.0:LRA=7:linear=false,alimiter=limit=0.77:attack=3:release=40:level=false"
+  },
+  "vault_taxonomy": {
+    "root": "sfx/",
+    "folders": {
+      "whoosh": "sfx/whoosh/",
+      "pop": "sfx/pop/",
+      "ui": "sfx/ui/",
+      "comedy": "sfx/comedy/",
+      "paper": "sfx/paper/",
+      "riser": "sfx/riser/",
+      "impact": "sfx/impact/",
+      "foley": "sfx/foley/"
+    },
+    "rules": [
+      "Store mono or stereo 48 kHz WAVs named after the patch, e.g. sfx/whoosh/whoosh_soft.wav.",
+      "Keep synthesized patches in the matching category folder; do not mix categories at the root.",
+      "Every patch is triggered by lookup from demo_timing.json or timeline beats through this matrix; never hardcode levels per event."
+    ]
+  },
+  "categories": {
+    "whoosh": {
+      "vault_dir": "sfx/whoosh/",
+      "rel_db_to_vo_range": [-16.0, -12.0],
+      "default_rel_db_to_vo": -14.0,
+      "default_duck_bgm_db": -4.0,
+      "use_for": "Transitions, scene pushes, kinetic type sweeps"
+    },
+    "pop": {
+      "vault_dir": "sfx/pop/",
+      "rel_db_to_vo_range": [-13.0, -9.0],
+      "default_rel_db_to_vo": -11.0,
+      "default_duck_bgm_db": -4.0,
+      "use_for": "Keyword pops, sticker reveals, card pops"
+    },
+    "ui": {
+      "vault_dir": "sfx/ui/",
+      "rel_db_to_vo_range": [-16.0, -12.0],
+      "default_rel_db_to_vo": -15.0,
+      "default_duck_bgm_db": -3.0,
+      "use_for": "Map pin clicks, HUD ticks, success chimes, wrong-answer buzz"
+    },
+    "comedy": {
+      "vault_dir": "sfx/comedy/",
+      "rel_db_to_vo_range": [-12.0, -8.0],
+      "default_rel_db_to_vo": -9.0,
+      "default_duck_bgm_db": -6.0,
+      "use_for": "Boing, record scratch, comic punctuation"
+    },
+    "paper": {
+      "vault_dir": "sfx/paper/",
+      "rel_db_to_vo_range": [-15.0, -11.0],
+      "default_rel_db_to_vo": -13.0,
+      "default_duck_bgm_db": -4.0,
+      "use_for": "Paper flips, card reveals, collage layer swaps"
+    },
+    "riser": {
+      "vault_dir": "sfx/riser/",
+      "rel_db_to_vo_range": [-15.0, -10.0],
+      "default_rel_db_to_vo": -12.0,
+      "default_duck_bgm_db": -5.0,
+      "use_for": "Tension builds leading into a reveal or punchline"
+    },
+    "impact": {
+      "vault_dir": "sfx/impact/",
+      "rel_db_to_vo_range": [-10.0, -6.0],
+      "default_rel_db_to_vo": -8.0,
+      "default_duck_bgm_db": -6.0,
+      "use_for": "Bass hits on chapter cards, milestone stamps, pattern interrupts"
+    },
+    "foley": {
+      "vault_dir": "sfx/foley/",
+      "rel_db_to_vo_range": [-13.0, -9.0],
+      "default_rel_db_to_vo": -11.0,
+      "default_duck_bgm_db": -3.0,
+      "use_for": "Pencil scribble, texture, diegetic motion detail"
+    }
+  },
+  "patches": {
+    "whoosh_soft": {
+      "category": "whoosh",
+      "vault_path": "sfx/whoosh/whoosh_soft.wav",
+      "offset_frames_30fps": -3,
+      "offset_ms": -100,
+      "rel_db_to_vo": -14.0,
+      "duck_bgm_db": -4.0,
+      "duration_sec": 0.40,
+      "style_profiles": ["all"],
+      "description": "Smooth band-pass swept noise 220 Hz -> 1800 Hz -> 280 Hz"
+    },
+    "whoosh_fast": {
+      "category": "whoosh",
+      "vault_path": "sfx/whoosh/whoosh_fast.wav",
+      "offset_frames_30fps": -3,
+      "offset_ms": -100,
+      "rel_db_to_vo": -12.0,
+      "duck_bgm_db": -4.0,
+      "duration_sec": 0.22,
+      "style_profiles": ["all"],
+      "description": "Snappy wide band-pass sweep 320 Hz -> 4000 Hz -> 400 Hz"
+    },
+    "pop_bubble": {
+      "category": "pop",
+      "vault_path": "sfx/pop/pop_bubble.wav",
+      "offset_frames_30fps": 0,
+      "offset_ms": 0,
+      "rel_db_to_vo": -11.0,
+      "duck_bgm_db": -4.0,
+      "duration_sec": 0.09,
+      "style_profiles": ["jerome-variety", "ria-cozy-doodle", "leo-travel-card", "collage-essay", "gawx-kinetic"],
+      "description": "Exponential pitch-up sine chirp 240 Hz -> 880 Hz with crisp pop envelope"
+    },
+    "ui_click": {
+      "category": "ui",
+      "vault_path": "sfx/ui/ui_click.wav",
+      "offset_frames_30fps": 0,
+      "offset_ms": 0,
+      "rel_db_to_vo": -15.0,
+      "duck_bgm_db": -3.0,
+      "duration_sec": 0.035,
+      "style_profiles": ["ali-minimalist", "leo-travel-card", "ryan-story-hud", "johnny-editorial"],
+      "description": "High-passed impulse plus fast-damped 2.4 kHz transient"
+    },
+    "chime_success": {
+      "category": "ui",
+      "vault_path": "sfx/ui/chime_success.wav",
+      "offset_frames_30fps": 0,
+      "offset_ms": 0,
+      "rel_db_to_vo": -10.0,
+      "duck_bgm_db": -4.0,
+      "duration_sec": 0.65,
+      "style_profiles": ["ryan-story-hud", "gawx-kinetic"],
+      "description": "Shimmering major-9th bell arpeggio C6 E6 G6 B6 with harmonic decay"
+    },
+    "wrong_buzz": {
+      "category": "ui",
+      "vault_path": "sfx/ui/wrong_buzz.wav",
+      "offset_frames_30fps": 0,
+      "offset_ms": 0,
+      "rel_db_to_vo": -12.0,
+      "duck_bgm_db": -4.0,
+      "duration_sec": 0.38,
+      "style_profiles": ["jerome-variety", "collage-essay"],
+      "description": "Detuned dual-sawtooth low-passed buzzer at 145 Hz + 153 Hz"
+    },
+    "boing_comedy": {
+      "category": "comedy",
+      "vault_path": "sfx/comedy/boing_comedy.wav",
+      "offset_frames_30fps": 0,
+      "offset_ms": 0,
+      "rel_db_to_vo": -9.0,
+      "duck_bgm_db": -6.0,
+      "duration_sec": 0.45,
+      "style_profiles": ["jerome-variety", "gawx-kinetic"],
+      "description": "Rubbery FM vibrato pitch-bounce spring 160 Hz -> 420 Hz"
+    },
+    "record_scratch": {
+      "category": "comedy",
+      "vault_path": "sfx/comedy/record_scratch.wav",
+      "offset_frames_30fps": 0,
+      "offset_ms": 0,
+      "rel_db_to_vo": -10.0,
+      "duck_bgm_db": -6.0,
+      "duration_sec": 0.32,
+      "style_profiles": ["jerome-variety", "collage-essay"],
+      "description": "Rapid bidirectional pitch zip plus vinyl crackle burst"
+    },
+    "paper_flip": {
+      "category": "paper",
+      "vault_path": "sfx/paper/paper_flip.wav",
+      "offset_frames_30fps": -1,
+      "offset_ms": -33,
+      "rel_db_to_vo": -13.0,
+      "duck_bgm_db": -4.0,
+      "duration_sec": 0.25,
+      "style_profiles": ["leo-travel-card", "johnny-editorial", "collage-essay", "ria-cozy-doodle"],
+      "description": "Multi-burst high-passed crinkle noise 1.8 kHz - 6.5 kHz"
+    },
+    "riser_tension": {
+      "category": "riser",
+      "vault_path": "sfx/riser/riser_tension.wav",
+      "offset_frames_30fps": -30,
+      "offset_ms": -1000,
+      "rel_db_to_vo": -12.0,
+      "duck_bgm_db": -5.0,
+      "duration_sec": 1.20,
+      "style_profiles": ["ryan-story-hud", "agung-cinematic", "gawx-kinetic"],
+      "description": "Rising filtered noise swell plus sub pitch climb 85 Hz -> 440 Hz"
+    },
+    "bass_hit": {
+      "category": "impact",
+      "vault_path": "sfx/impact/bass_hit.wav",
+      "offset_frames_30fps": 0,
+      "offset_ms": 0,
+      "rel_db_to_vo": -8.0,
+      "duck_bgm_db": -6.0,
+      "duration_sec": 0.45,
+      "style_profiles": ["ryan-story-hud", "agung-cinematic", "gawx-kinetic"],
+      "description": "Sub-bass pitch drop 135 Hz -> 42 Hz with punch transient"
+    },
+    "scribble_pencil": {
+      "category": "foley",
+      "vault_path": "sfx/foley/scribble_pencil.wav",
+      "offset_frames_30fps": 0,
+      "offset_ms": 0,
+      "rel_db_to_vo": -11.0,
+      "duck_bgm_db": -3.0,
+      "duration_sec": 0.55,
+      "style_profiles": ["ria-cozy-doodle", "johnny-editorial", "collage-essay"],
+      "description": "Rhythmic 12fps band-passed graphite stroke bursts 2.2 kHz - 5.5 kHz"
+    }
+  }
+}
