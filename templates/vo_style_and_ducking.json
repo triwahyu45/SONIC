@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "loudness_target": {
+    "integrated_lufs": -14.0,
+    "tolerance_lu": 1.0,
+    "true_peak_dbtp": -1.0,
+    "lra_target_lu": [2.0, 5.0],
+    "sample_rate_hz": 48000,
+    "aac_bitrate_kbps": 320
+  },
+  "vo_rules": {
+    "native_rate_only": true,
+    "forbid_atempo_or_rubberband": true,
+    "one_take_for_consistency": true,
+    "max_words_per_line": 14,
+    "inter_shot_gap_sec": 0.42,
+    "intra_shot_gap_sec": 0.2
+  },
+  "vo_styles": {
+    "id_conversational": {
+      "language": "id-ID",
+      "google_ai_studio_style": "A warm young Indonesian creator talking directly to one friend across a quiet desk. Relaxed medium pace, brief natural pauses after surprising facts, clear consonant endings, no announcer cadence. Pronounce technical acronyms phonetically.",
+      "elevenlabs_inline_tags": ["[curious]", "[calm]", "[surprised]", "[softly]", "[laughs]"],
+      "pronunciation_hints": {
+        "AI": "ei-ai",
+        "UI": "yu-ai",
+        "API": "ei-pi-ai"
+      }
+    },
+    "en_editorial": {
+      "language": "en-US",
+      "google_ai_studio_style": "A grounded documentary narrator speaking privately to one curious listener. Crisp unhurried pacing, subtle drop in pitch on key claims, natural breath pauses before turns, zero radio-host hype.",
+      "elevenlabs_inline_tags": ["[calm]", "[curious]", "[whispers]", "[excited]", "[sighs]"],
+      "pronunciation_hints": {
+        "LUFS": "luffs",
+        "CLI": "C-L-I"
+      }
+    }
+  },
+  "ffmpeg_ducking": {
+    "sidechain_compress_filter": "sidechaincompress=threshold=0.04:ratio=6:attack=25:release=280:makeup=1",
+    "bgm_base_gain_db": -12.0,
+    "loop_fade_in_ms": 90,
+    "loop_fade_out_ms": 200,
+    "true_peak_limiter": "alimiter=limit=0.85:attack=5:release=50:level=false",
+    "loudnorm_two_pass_args": "loudnorm=I=-14:TP=-1.0:LRA=5"
+  },
+  "verify_command": "ffmpeg -loglevel error -nostats -i mix.mp4 -af ebur128=peak=true:framelog=quiet -f null -"
+}

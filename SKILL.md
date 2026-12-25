@@ -12,6 +12,7 @@ Complete local-first audio production hub for videos, reels, shorts, and podcast
 ---
 
 ## Routing Matrix
+- **Golden Starter**: [`templates/vo_style_and_ducking.json`](templates/vo_style_and_ducking.json) (ID/EN anti-robot VO style + FFmpeg sidechain ducking `-14 LUFS` config).
 
 | Audio Need | Reference | Key Outputs & Tools |
 | :--- | :--- | :--- |
