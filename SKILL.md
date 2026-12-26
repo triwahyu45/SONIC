@@ -44,6 +44,25 @@ Complete local-first audio production hub for videos, reels, shorts, and podcast
 
 Check both channels across the full take before downmixing. If they are identical, inspect short overlapping speech windows for a moving peak in the real cepstrum. Compare against a dry excerpt. For a distinct drifting delayed copy, try a bounded causal cepstral inverse followed by local weighted prediction error filtering. Crossfade across the onset, preserve clean samples and retain the original. Compare level-matched excerpts at the transition and across the take, check length and clipping, and report peak changes as a diagnostic only. Keep recovered clips separate for listening and training selection.
 
+## Quick Workflow
+
+1. Copy [`templates/vo_style_and_ducking.json`](templates/vo_style_and_ducking.json) and confirm provider/voice sample before bulk generation.
+2. Generate Dry VO at native `1.0x` rate (no `atempo` / `rubberband`), then run `scripts/prepare_voice_timing.py`.
+3. Spot/layer non-doubled SFX (`earshot` / Openverse) and apply sidechain ducking + loop-safe micro-fades.
+4. Normalize two-pass via `scripts/loudness.py` to `-14 LUFS ±1` and verify `TP <= -1 dBTP`.
+
+## Top Pitfalls
+
+- **Time-stretching TTS (`atempo` / `rubberband`):** Creates robotic artifacts; regenerate natively at `1.0x`.
+- **Claiming to "hear" audio:** Report objective LUFS, true peak, and cue timestamps for human ear-check.
+- **Layering real SFX over baked synthetic SFX:** Replace baked SFX to avoid doubling.
+- **Abrupt loop cuts:** Add short speech-safe fade-in/out without extra dead silence holds.
+
+## Example Prompt → Output
+
+- *Prompt:* "Normalize `vo_mix.wav` to YouTube loudness and build pause-tightened `timing.json`."
+- *Output:* `prepare_voice_timing.py` output (`voiceover.wav` + `timing.json`) and `loudness.py` report confirming `-14 LUFS ±1` and `TP <= -1 dBTP`.
+
 ## Mandatory Self-Audit & Revise-Before-Delivery Gate
 
 Before delivering any audio track or muxed video:
