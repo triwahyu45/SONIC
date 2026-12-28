@@ -21,6 +21,7 @@ Complete local-first audio production hub for videos, reels, shorts, and podcast
 | **Code-Based Music, Realistic Instruments & Clean SFX** | [`references/code-music-and-instruments.md`](references/code-music-and-instruments.md) | Local `music-production` (`owoevan-dev/music-skill`, CC0 banks + Surge XT + per-stem cache), FluidSynth + SF2 fallback, Tone.js/SpessaSynth/Strudel, amp/cab FX, & low-bass hiss-free sci-fi SFX |
 | **World Instruments, Orchestra & Authentic Hybrids** | [`references/world-instruments-and-orchestra.md`](references/world-instruments-and-orchestra.md) + [`scripts/world_score_helper.py`](scripts/world_score_helper.py) | 40+ orchestral & regional instruments (incl. Nusantara Gamelan/Angklung/Suling, Erhu, Sitar, Oud, Steel Drum), Slendro/Pelog/Maqam/Raga tuning math, 3-layer hybrid recipes, & seated orchestral blueprints (`list`/`scale`/`blend`/`orchestrate`) |
 | **Paradox Live Beat, Sync & Audio DNA** | [`references/paradox-beat-audio.md`](references/paradox-beat-audio.md) | Measured 4-unit BPM/key/sub-bass/H-P presets, anticipation cut rule (`-21.6ms` median), SFX layer guide, & VO ducking pacing |
+| **Shot-Driven SFX & Multi-Key TTS Routing** | [`references/shot-driven-sfx-and-tts-routing.md`](references/shot-driven-sfx-and-tts-routing.md) | Foot-contact/weather SFX anchored to shots, per-character casting, line-level reuse, Kokoro EN-only guard, multi-key TTS failover & single-pass mux |
 
 ---
 
