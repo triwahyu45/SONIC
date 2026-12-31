@@ -1,0 +1,4 @@
+interface:
+  display_name: "SONIC"
+  short_description: "Produce voice, sound effects, and audio mixes."
+  brand_color: "#F59E0B"
