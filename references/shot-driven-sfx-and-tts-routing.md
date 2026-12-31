@@ -23,8 +23,8 @@ Assign concrete sounds directly to **visible events** rather than generic UI cli
 
 ---
 
-## 3. TTS Provider Constraints & Multi-Key Failover
+## 3. TTS Provider Constraints & Provider Fallback
 - **Offline English vs Multilingual:** local **Kokoro TTS** is fast, free, and offline — **English only** (block accidental selection for non-English scripts!). Use **Gemini TTS** (100+ languages), **ElevenLabs**, or local/custom OpenAI-compatible voice APIs for Indonesian and multilingual narration.
 - **Pre-Synthesis Cost / Token Gate:** always display estimated runtime/characters/cost **before** generating paid TTS; fail gracefully with zero silent billing on empty/failed takes.
-- **Multi-Key Rotation & Quota Messages:** support ordered fallback keys for Gemini/custom providers so a depleted key rolls over cleanly to the next working key; when all keys hit quota, print a clear credit/limit message instead of cryptic HTTP codes.
+- **Ordered Provider Fallback & Quota Messages:** use **1 official API key per provider** (never rotate multiple keys to bypass rate limits). Configure clean fallback across distinct providers (e.g., Gemini TTS → local Kokoro/Edge-TTS); when a provider hits quota, print a clear credit/limit message instead of cryptic HTTP codes.
 - **Space-Efficient Storage:** store approved stems cleanly compressed (e.g., lossless FLAC or high-bitrate Opus/AAC for archives instead of giant redundant uncompressed intermediates) while keeping a clean dry VO master during active mixing.
