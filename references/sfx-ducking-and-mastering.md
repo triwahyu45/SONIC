@@ -65,9 +65,11 @@ Prefer real acoustic SFX and CC0/CC-licensed recordings over pure sine synthesis
 2. **`opus-sound-layer` (`Bodila51/opus-sound-layer`, MIT)** — 1,139 CC0 public-domain field recordings & foley layers ready for commercial use without attribution.
 3. **Openverse Audio API (`api.openverse.org`)** — 5.2M+ Creative Commons audio tracks & SFX with **zero API key required**:
    ```bash
-   curl -s "https://api.openverse.org/v1/audio/?q=cinematic+ambient&license_type=commercial&page_size=5"
+   # SFX-only trick: most Openverse audio is music/field recordings; pin source=freesound & license=cc0
+   curl -s "https://api.openverse.org/v1/audio/?q=whoosh&source=freesound&license=cc0&page_size=5"
    ```
-   - Filter `license_type=commercial` (or `cc0` / `pdm`) and inspect `results[].url` + `results[].license` before downloading and muxing with Section 1 FFmpeg ducking.
+   - Filter **`source=freesound&license=cc0`** (free, no credit required) for actual sound effects rather than music/field recordings (use `license_type=commercial` when CC-BY attribution is acceptable), and inspect `results[].url` + `results[].license` before downloading and muxing with Section 1 FFmpeg ducking.
+4. **`sfxwright` (free Claude Code plugin)** — alternative shot-list → frame-pinned sound-list + frame-sync verifier alongside Section 5 `Real SFX` (`Clipwing/skills`).
 
 ---
 
